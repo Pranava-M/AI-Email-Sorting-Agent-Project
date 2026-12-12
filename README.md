@@ -1,10 +1,10 @@
-# 📧 AI Email Sorter Agent
+# AI Email Sorter Agent
 
 > Automatically sorts your Gmail emails into smart categories using **Google Gemini AI** — completely free!
 
 ---
 
-## Screenshorts
+## Screenshots
 <img width="1119" height="700" alt="Screenshot 2026-05-19 102009" src="https://github.com/user-attachments/assets/701b894f-00ab-448a-956e-ca8b694477b5" />
 <img width="1119" height="641" alt="1pic" src="https://github.com/user-attachments/assets/3e2c977f-1344-464a-b4b9-283373141150" />
 <img width="1119" height="638" alt="2pic" src="https://github.com/user-attachments/assets/bdb71a1e-165a-47ed-b152-16737b557256" />
@@ -12,44 +12,42 @@
 
 ---
 
-## ✨ What It Does
+## What It Does
 
 This AI agent reads your Gmail inbox and automatically labels emails into categories like:
 
-- 💼 LinkedIn
-- 🍔 Food & Delivery (Zomato, Swiggy)
-- 🛒 Shopping & Promotions (Amazon, Flipkart, BookBub)
-- 🏦 Bank & Finance (AngelOne, Zerodha, NSE)
-- 🎓 College & University (Amrita, Coursera, Internshala)
-- 💼 Offer Letter / Job (micro1, Naukri, Indeed)
-- 🎵 Music & Entertainment (Spotify, Netflix, Hotstar)
-- 💻 Tech & Developer (GitHub, GitLab, Vercel, AWS)
-- 🔔 Google Services
-- 📝 Productivity & Tools (Grammarly, Notion, Canva)
-- 📱 Social Media (Instagram, Reddit, Twitter)
-- 📰 Newsletter (Quora, Medium)
-- 🤖 And more — unknown emails sorted by Gemini AI!
+- LinkedIn
+- Food & Delivery (Zomato, Swiggy)
+- Shopping & Promotions (Amazon, Flipkart, BookBub)
+- Bank & Finance (AngelOne, Zerodha, NSE)
+- College & University (Amrita, Coursera, Internshala)
+- Offer Letter / Job (micro1, Naukri, Indeed)
+- Music & Entertainment (Spotify, Netflix, Hotstar)
+- Tech & Developer (GitHub, GitLab, Vercel, AWS)
+- Google Services
+- Productivity & Tools (Grammarly, Notion, Canva)
+- Social Media (Instagram, Reddit, Twitter)
+- Newsletter (Quora, Medium)
+- And more — unknown emails sorted by Gemini AI!
 <img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/9baee44b-e01a-491f-a907-9d2948efedae" />
 
 ---
 
-## 📁 Project Folder Structure
+## Project Structure
 
+```text
+AI-Email-Sorting-Agent-Project/
+├── email_sorter.py       Main program
+├── requirements.txt      Python dependencies
+├── .env.example          Template for your Gemini API key
+├── .gitignore            Keeps secrets out of Git
+├── credentials.json      Downloaded from Google Cloud — you add this (never commit it)
+└── token.json            Created on first run — your Gmail session (never commit it)
 ```
-EmailSorter/
-├── email_sorter.py       ← Main code (this file)
-├── credentials.json      ← Downloaded from Google Cloud (DO NOT SHARE)
-├── token.json            ← Auto-created on first run (DO NOT SHARE)
-├── .env                  ← Your Gemini API key (DO NOT SHARE)
-├── .gitignore            ← Keeps secret files off GitHub
-└── README.md             ← This file
-```
-
-> ⚠️ **Never upload** `credentials.json`, `token.json`, or `.env` to GitHub!
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Tool | Purpose | Cost |
 |------|---------|------|
@@ -61,13 +59,13 @@ EmailSorter/
 
 ---
 
-## 🚀 Setup — Step by Step
+## Setup — Step by Step
 
-### ✅ Step 1 — Install Python
+### Step 1 — Install Python
 
 1. Go to: https://www.python.org/downloads
 2. Download and install Python
-3. ⚠️ During install, **check the box** → `Add Python to PATH`
+3. During install, **check the box** → `Add Python to PATH`
 4. Verify install — open terminal and type:
 ```bash
 python --version
@@ -76,7 +74,7 @@ You should see something like `Python 3.12.x`
 
 ---
 
-### ✅ Step 2 — Install VS Code
+### Step 2 — Install VS Code
 
 1. Go to: https://code.visualstudio.com
 2. Download and install VS Code
@@ -86,25 +84,26 @@ You should see something like `Python 3.12.x`
 
 ---
 
-### ✅ Step 3 — Create Your Project Folder
+### Step 3 — Clone the Repository
 
-1. Create a new folder on your Desktop named `EmailSorter`
-2. Open VS Code → `File → Open Folder` → select `EmailSorter`
-3. Open terminal inside VS Code → press `` Ctrl + ` ``
+```bash
+git clone https://github.com/Pranava-M/AI-Email-Sorting-Agent-Project.git
+cd AI-Email-Sorting-Agent-Project
+```
+
+Open the folder in VS Code (`File → Open Folder`) and open a terminal with `` Ctrl + ` ``.
 
 ---
 
-### ✅ Step 4 — Install Required Libraries
-
-Run this in VS Code terminal:
+### Step 4 — Install Required Libraries
 
 ```bash
-pip install google-auth google-auth-oauthlib google-auth-httplib2 google-api-python-client google-genai python-dotenv
+pip install -r requirements.txt
 ```
 
 ---
 
-### ✅ Step 5 — Set Up Gmail API (Google Cloud)
+### Step 5 — Set Up Gmail API (Google Cloud)
 
 **5a. Create a Project**
 1. Go to: https://console.cloud.google.com
@@ -132,13 +131,13 @@ pip install google-auth google-auth-oauthlib google-auth-httplib2 google-api-pyt
 2. Click **+ Create Credentials → OAuth 2.0 Client ID**
 3. Application type → Select **Desktop App**
 4. Name it `EmailSorter` → Click **Create**
-5. Click the **⬇️ Download** button on the right
+5. Click the ** Download** button on the right
 6. Rename the downloaded file to: `credentials.json`
 7. Move `credentials.json` into your `EmailSorter` folder
 
 ---
 
-### ✅ Step 6 — Get Gemini API Key (Free)
+### Step 6 — Get Gemini API Key (Free)
 
 1. Go to: https://aistudio.google.com
 2. Login with your **Google account**
@@ -150,45 +149,24 @@ pip install google-auth google-auth-oauthlib google-auth-httplib2 google-api-pyt
 
 ---
 
-### ✅ Step 7 — Create the `.env` File
+### Step 7 — Create Your `.env` File
 
-1. In VS Code, right-click in the file explorer → **New File**
-2. Name it exactly: `.env`
-3. Paste this inside (replace with your actual key):
+Copy the template and paste your key into it:
+
+```bash
+cp .env.example .env        # Windows: copy .env.example .env
+```
 
 ```
-GEMINI_API_KEY=AIzaSy-your-actual-key-here
+GEMINI_API_KEY=your-actual-key-here
 ```
+
+The repository's `.gitignore` already excludes `.env`, `credentials.json` and `token.json`, so none of them can be
+committed by accident.
 
 ---
 
-### ✅ Step 8 — Create `.gitignore` File
-
-1. In VS Code, right-click → **New File**
-2. Name it: `.gitignore`
-3. Paste this inside:
-
-```
-.env
-credentials.json
-token.json
-__pycache__/
-*.pyc
-```
-
-This makes sure your secret files are **never uploaded to GitHub**.
-
----
-
-### ✅ Step 9 — Add the Code
-
-1. In VS Code, right-click → **New File**
-2. Name it: `email_sorter.py`
-3. Copy and paste the full code from `email_sorter.py` in this repo
-
----
-
-### ✅ Step 10 — Run the Agent!
+### Step 8 — Run the Agent
 
 In VS Code terminal, run:
 
@@ -204,7 +182,7 @@ python email_sorter.py
 
 ---
 
-## 📊 Example Terminal Output
+## Example Terminal Output
 
 ```
 ===================================================
@@ -261,7 +239,7 @@ python email_sorter.py
 
 ---
 
-## 📂 Where to See Results in Gmail
+## Where to See Results in Gmail
 
 1. Open Gmail: https://gmail.com
 2. Look at the **left sidebar**
@@ -287,7 +265,7 @@ python email_sorter.py
 
 ---
 
-## ➕ How to Add More Senders
+## How to Add More Senders
 
 Open `email_sorter.py` and find the `KNOWN_SENDERS` dictionary. Add any sender like this:
 
@@ -304,7 +282,7 @@ The keyword can be any part of the sender's email address or name.
 
 ---
 
-## 🔧 Customization
+## Customization
 
 **Sort more emails** — change this line in `email_sorter.py`:
 ```python
@@ -322,7 +300,7 @@ AI_CATEGORIES = [
 
 ---
 
-## ❓ Common Errors & Fixes
+## Common Errors & Fixes
 
 | Error | Fix |
 |-------|-----|
@@ -335,7 +313,7 @@ AI_CATEGORIES = [
 
 ---
 
-## ⚠️ Security — NEVER Share or Upload These Files
+## Security — NEVER Share or Upload These Files
 
 | File | Why It's Sensitive |
 |------|--------------------|
@@ -343,23 +321,23 @@ AI_CATEGORIES = [
 | `token.json` | Your Gmail login session |
 | `.env` | Your Gemini API key |
 
-The `.gitignore` file we created in Step 8 protects these automatically on GitHub.
+The repository's `.gitignore` keeps all three out of Git automatically.
 
 ---
 
-## 🆓 Is It Really Free?
+## Is It Really Free?
 
 | Service | Free Limit | Our Usage |
 |---------|-----------|-----------|
 | Gmail API | 1 billion requests/day | ~50-100/run |
 | Gemini AI (Free Tier) | 1500 requests/day | ~5-10/run (most sorted by known senders) |
-| Google Cloud | Free forever for this | ✅ |
+| Google Cloud | Free forever for this | |
 
 **Yes — 100% free for personal use!** 🎉
 
 ---
 
-## 👨‍💻 Built With
+## Built With
 
 - Python 3
 - Gmail API
@@ -369,6 +347,7 @@ The `.gitignore` file we created in Step 8 protects these automatically on GitHu
 
 ---
 
+### Author
 
-
-
+**Pranav Machireddy** — B.Tech Computer Science and Engineering, Amrita Vishwa Vidyapeetham  
+[Portfolio](https://pranav-machireddy.netlify.app) · [LinkedIn](https://www.linkedin.com/in/pranav-machireddy-554163311) · [GitHub](https://github.com/Pranava-M)
