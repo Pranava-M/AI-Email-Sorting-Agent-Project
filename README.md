@@ -309,7 +309,7 @@ AI_CATEGORIES = [
 | `credentials.json not found` | Download from Google Cloud and put in folder |
 | `ModuleNotFoundError` | Run `pip install` command from Step 4 again |
 | `Token expired` | Delete `token.json` and run again |
-| `404 model not found` | Make sure you use `gemini-2.0-flash` in the code |
+| `404 model not found` | The model was retired or mistyped. Leave `GEMINI_MODEL` unset to use `gemini-flash-latest`, or set it in `.env` to a current model |
 
 ---
 
@@ -341,9 +341,20 @@ The repository's `.gitignore` keeps all three out of Git automatically.
 
 - Python 3
 - Gmail API
-- Google Gemini AI (`gemini-2.0-flash`)
+- Google Gemini AI (`gemini-flash-latest` by default, configurable with `GEMINI_MODEL`)
 - `google-genai` library
 - `python-dotenv`
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+The tests replace Gmail with a small fake and Gemini with a stub, so they need no account or API key. They cover
+the known-sender rules, how Gemini's reply is mapped to a category, labelling, and the warning shown when Gemini
+calls fail. CI runs them on every pull request.
 
 ---
 
