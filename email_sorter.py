@@ -17,6 +17,14 @@ if not GEMINI_API_KEY:
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
+# "gemini-flash-latest" always points at Google's current Flash model, so the sorter keeps working when
+# older models are retired (gemini-2.0-flash was shut down on 1 June 2026). Set GEMINI_MODEL in .env to pin one.
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+
+# Counts AI calls that failed, so a broken key or model shows up in the summary instead of
+# silently filing every email under "Other".
+ai_failures = 0
+
 SCOPES = ['https://www.googleapis.com/auth/gmail.modify']
 
 
@@ -264,7 +272,7 @@ Email Details:
 Reply with ONLY the category name from the list above. Nothing else. No explanation."""
 
         response = client.models.generate_content(
-            model="gemini-2.0-flash",
+            model=GEMINI_MODEL,
             contents=prompt
         )
 
@@ -277,7 +285,9 @@ Reply with ONLY the category name from the list above. Nothing else. No explanat
         return "Other"
 
     except Exception as e:
-        print(f"   AI error: {e}")
+        global ai_failures
+        ai_failures += 1
+        print(f"   AI error ({GEMINI_MODEL}): {e}")
         return "Other"
 
 
@@ -370,6 +380,9 @@ def run_email_sorter():
     print(f" Sorted by known senders : {known_count}")
     print(f" Sorted by Gemini AI     : {ai_count}")
     print(f" Total emails sorted     : {len(emails)}")
+    if ai_failures:
+        print(f" WARNING: {ai_failures} Gemini call(s) failed and were filed under 'Other'.")
+        print(f"   Check GEMINI_API_KEY and the model name ({GEMINI_MODEL}).")
     print("="*55)
     print("\n Open Gmail → look for 'AI-Sorted' in left sidebar")
     print("   (Click 'More' in Gmail sidebar if you don't see it)\n")
